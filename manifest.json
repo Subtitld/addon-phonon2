@@ -1,21 +1,28 @@
 {
   "manifest_version": 1,
   "id": "phonon2",
-  "version": "0.0.1",
+  "version": "26.12.1",
   "display_name": "Phonon-2 (offline, English)",
-  "summary": "Offline English speech-to-text with Phonon-2 from Fermion Research: a 164 MB model that runs on the CPU. The model downloads once, on first use, and is checked against a pinned sha256.",
+  "summary": "Offline English speech-to-text with Phonon-2 from Fermion Research, on the CPU: subtitles with each word timed, and names and terms you list favoured. The model (1.2 GB) downloads once, the first time it is needed.",
   "author": "Subtitld",
   "homepage": "https://github.com/Subtitld/addon-phonon2",
-  "license": "Apache-2.0 (add-on and engine); Phonon-2 weights CC-BY-4.0",
+  "license": "Apache-2.0 (add-on, audio.cpp); CC-BY-4.0 (Phonon-2 weights); MIT (Silero VAD, ggml, cJSON, libyaml)",
   "executable": "bin/phonon2-addon",
   "protocol": 1,
-  "startup_timeout_sec": 60,
+  "startup_timeout_sec": 30,
   "platforms": [
-    "linux"
+    "linux",
+    "macos",
+    "windows",
+    "haiku"
+  ],
+  "haiku_packages": [
+    "python3.14"
   ],
   "tasks": [
     "asr.transcribe"
   ],
+  "compute": "cpu",
   "languages": [
     "en"
   ],
@@ -23,42 +30,51 @@
     {
       "id": "phonon-2",
       "display_name": "Phonon-2",
-      "size_mb": 164,
+      "repo": "audio-cpp/audio.cpp-gguf",
+      "revision": "260c7cdefe0c7508190235869deae079782dd5e4",
+      "size_mb": 1184,
       "english_only": true,
       "license": "CC-BY-4.0",
+      "bundled": false,
+      "default": true
+    },
+    {
+      "id": "silero-vad",
+      "display_name": "Silero VAD (finds pauses)",
+      "repo": "snakers4/silero-vad",
+      "size_mb": 1,
+      "license": "MIT",
+      "bundled": true,
       "default": true
     }
   ],
+  "disk_required_mb": 1300,
+  "ram_required_mb": 4096,
   "config_schema": {
     "fields": [
-      {
-        "key": "models_dir",
-        "type": "file",
-        "label": "Models folder",
-        "default": "",
-        "help": "Leave empty to share Subtitld's model cache. To use another folder, type its path, or browse to any file inside it."
-      },
-      {
-        "key": "threads",
-        "type": "select",
-        "label": "CPU threads",
-        "default": "0",
-        "options": [
-          "0",
-          "1",
-          "2",
-          "4",
-          "8",
-          "16"
-        ],
-        "help": "0 = auto. Applies when the model loads."
-      },
       {
         "key": "hotwords",
         "type": "string",
         "label": "Hotwords",
         "default": "",
         "help": "Names and terms to favour, separated by commas (up to 25). The audio still decides."
+      },
+      {
+        "key": "slice_by_phrases",
+        "type": "bool",
+        "label": "One cue per sentence",
+        "default": true,
+        "help": "On: one subtitle per sentence, however long. Off: a long sentence is split into subtitles of about two lines or 7 seconds at most."
+      },
+      {
+        "key": "threads",
+        "type": "int",
+        "label": "CPU threads",
+        "default": 0,
+        "min": 0,
+        "max": 256,
+        "step": 1,
+        "help": "0 picks the performance cores on a CPU that also has efficiency cores, else one thread per core. Fewer leaves the computer more responsive while it transcribes."
       }
     ]
   }

@@ -4,25 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "subtitld-addon-phonon2"
-version = "0.0.1"
-description = "Subtitld add-on: offline English speech-to-text with Phonon-2"
+version = "26.12.1"
+description = "Subtitld add-on: English subtitles from speech with Fermion Research's Phonon-2, on audio.cpp"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Subtitld", email = "jbopen@gmail.com" }]
 requires-python = ">=3.10"
 
-# fermion-research is pinned EXACTLY. Phonon is pre-1.0, and the add-on relies
-# on fermion's loader for the model cache location and the sha256 pins. Bump it
-# deliberately, with the real-inference test run.
-# It pulls in torch and transformers on Linux and Windows; see README "Development"
-# for installing the CPU build of torch first.
-dependencies = [
-    "fermion-research==0.2.11",
-    "platformdirs>=3",
-    # The model download trusts this CA bundle on top of the system store. The
-    # frozen OpenSSL cannot find the user's store on every system.
-    "certifi",
-]
+# The models run in audio.cpp, built by tools/build_native.py into
+# build/assets/ and loaded with ctypes; the sound is read by the
+# host's ffmpeg; the download uses the standard library. Nothing else is needed.
+dependencies = []
 
 [project.optional-dependencies]
 build = ["pyinstaller>=6.10"]
@@ -36,7 +28,4 @@ packages = ["phonon2_addon"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
-markers = [
-    "transcription: runs the real Phonon-2 engine; set PHONON2_TEST_TRANSCRIPTION=1",
-]
+markers = ["weights: needs the models' weights and audio.cpp (built by tools/build_native.py)"]
