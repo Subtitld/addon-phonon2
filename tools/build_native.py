@@ -412,6 +412,8 @@ def main():
     args = parser.parse_args()
 
     PATCHES.extend(platform_patches(host))
+    if host == 'haiku' and not PATCHES:
+        sys.exit('FATAL: no tools/patches/haiku/*.patch: audio.cpp does not run right on Haiku without them')
     checkout()
     built = build(host, args.jobs)
     {'linux': collect_linux, 'haiku': collect_linux, 'macos': collect_macos, 'windows': collect_windows}[host](built)
