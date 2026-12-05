@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "id": "phonon2",
-  "version": "26.12.1",
+  "version": "26.12.2",
   "display_name": "Phonon-2 (offline, English)",
   "summary": "Offline English speech-to-text with Phonon-2 from Fermion Research, on the CPU: subtitles with each word timed, and names and terms you list favoured. The model (1.2 GB) downloads once, the first time it is needed.",
   "author": "Subtitld",

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "subtitld-addon-phonon2"
-version = "26.12.1"
+version = "26.12.2"
 description = "Subtitld add-on: English subtitles from speech with Fermion Research's Phonon-2, on audio.cpp"
 readme = "README.md"
 license = { text = "Apache-2.0" }
